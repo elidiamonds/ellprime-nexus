@@ -56,6 +56,7 @@ const AuthCtx = createContext<AuthState | undefined>(undefined);
 export function AuthProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
   const [profile, setProfile] = useState<Profile | null>(null);
+  const [company, setCompany] = useState<Company | null>(null);
   const [roles, setRoles] = useState<AppRole[]>([]);
   const [loading, setLoading] = useState(true);
 
@@ -68,8 +69,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
         .maybeSingle(),
       supabase.from("user_roles").select("role").eq("user_id", uid),
     ]);
-    setProfile((p.data as Profile | null) ?? null);
+    const prof = (p.data as Profile | null) ?? null;
+    setProfile(prof);
     setRoles(((r.data ?? []) as { role: AppRole }[]).map((x) => x.role));
+    if (prof?.company_id) {
+      const { data: c } = await supabase
+        .from("companies")
+        .select(
+          "id, name, slug, email, phone, address, tax_id, registration_number, currency, receipt_footer, timezone, logo_url, subscription_status, subscription_plan",
+        )
+        .eq("id", prof.company_id)
+        .maybeSingle();
+      setCompany((c as Company | null) ?? null);
+    } else {
+      setCompany(null);
+    }
   };
 
   const refresh = async () => {
@@ -79,6 +93,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       await loadUserData(data.session.user.id);
     } else {
       setProfile(null);
+      setCompany(null);
       setRoles([]);
     }
   };
