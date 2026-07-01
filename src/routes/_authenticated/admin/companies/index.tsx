@@ -58,7 +58,7 @@ function CompaniesPage() {
   });
 
   const updateStatus = useMutation({
-    mutationFn: async (args: { id: string; status: string }) => {
+    mutationFn: async (args: { id: string; status: "active" | "suspended" | "trial" | "expired" | "cancelled" }) => {
       const { error } = await supabase
         .from("companies")
         .update({ subscription_status: args.status })
