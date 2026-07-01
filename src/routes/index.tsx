@@ -196,3 +196,4 @@ const STATS = [
   { value: "24/7", label: "Cloud sync" },
   { value: "SOC-ready", label: "Security posture" },
 ];
+// 1782904010
