@@ -134,6 +134,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     session,
     user: session?.user ?? null,
     profile,
+    company,
     roles,
     loading,
     isSuperAdmin: roles.includes("super_admin"),
