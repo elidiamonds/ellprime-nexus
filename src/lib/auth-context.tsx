@@ -22,10 +22,28 @@ export interface Profile {
   avatar_url: string | null;
 }
 
+export interface Company {
+  id: string;
+  name: string;
+  slug: string;
+  email: string | null;
+  phone: string | null;
+  address: string | null;
+  tax_id: string | null;
+  registration_number: string | null;
+  currency: string;
+  receipt_footer: string | null;
+  timezone: string;
+  logo_url: string | null;
+  subscription_status: string;
+  subscription_plan: string;
+}
+
 interface AuthState {
   session: Session | null;
   user: User | null;
   profile: Profile | null;
+  company: Company | null;
   roles: AppRole[];
   loading: boolean;
   isSuperAdmin: boolean;
