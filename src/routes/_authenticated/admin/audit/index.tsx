@@ -54,7 +54,7 @@ function AuditPage() {
                   <td className="px-4 py-3 text-muted-foreground">{new Date(l.created_at).toLocaleString()}</td>
                   <td className="px-4 py-3 font-medium">{l.action}</td>
                   <td className="px-4 py-3">{l.entity_type ?? "—"}</td>
-                  <td className="px-4 py-3 text-muted-foreground">{l.user_id?.slice(0, 8) ?? "—"}</td>
+                  <td className="px-4 py-3 text-muted-foreground">{l.actor_id?.slice(0, 8) ?? "—"}</td>
                   <td className="px-4 py-3 text-muted-foreground">{l.company_id?.slice(0, 8) ?? "—"}</td>
                 </tr>
               ))}

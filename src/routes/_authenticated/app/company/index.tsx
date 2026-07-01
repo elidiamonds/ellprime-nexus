@@ -19,7 +19,7 @@ function CompanyProfilePage() {
   const [busy, setBusy] = useState(false);
   const [form, setForm] = useState({
     name: "", email: "", phone: "", address: "", tax_id: "",
-    business_registration_number: "", currency: "USD", receipt_footer: "", timezone: "",
+    registration_number: "", currency: "USD", receipt_footer: "", timezone: "",
   });
 
   useEffect(() => {
@@ -30,7 +30,7 @@ function CompanyProfilePage() {
         phone: company.phone ?? "",
         address: company.address ?? "",
         tax_id: company.tax_id ?? "",
-        business_registration_number: company.business_registration_number ?? "",
+        registration_number: company.registration_number ?? "",
         currency: company.currency ?? "USD",
         receipt_footer: company.receipt_footer ?? "",
         timezone: company.timezone ?? "",
@@ -96,8 +96,8 @@ function CompanyProfilePage() {
             </div>
             <div>
               <Label htmlFor="brn">Business reg. number</Label>
-              <Input id="brn" value={form.business_registration_number}
-                onChange={(e) => setForm({ ...form, business_registration_number: e.target.value })} />
+              <Input id="brn" value={form.registration_number}
+                onChange={(e) => setForm({ ...form, registration_number: e.target.value })} />
             </div>
           </div>
           <div className="grid gap-4 sm:grid-cols-2">
