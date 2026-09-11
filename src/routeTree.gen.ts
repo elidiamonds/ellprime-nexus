@@ -16,6 +16,7 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticated/app/index'
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAppCompanyIndexRouteImport } from './routes/_authenticated/app/company/index'
+import { Route as AuthenticatedAppBranchesIndexRouteImport } from './routes/_authenticated/app/branches/index'
 import { Route as AuthenticatedAdminUsersIndexRouteImport } from './routes/_authenticated/admin/users/index'
 import { Route as AuthenticatedAdminSettingsIndexRouteImport } from './routes/_authenticated/admin/settings/index'
 import { Route as AuthenticatedAdminCompaniesIndexRouteImport } from './routes/_authenticated/admin/companies/index'
@@ -55,6 +56,12 @@ const AuthenticatedAppCompanyIndexRoute =
   AuthenticatedAppCompanyIndexRouteImport.update({
     id: '/app/company/',
     path: '/app/company/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedAppBranchesIndexRoute =
+  AuthenticatedAppBranchesIndexRouteImport.update({
+    id: '/app/branches/',
+    path: '/app/branches/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
 const AuthenticatedAdminUsersIndexRoute =
@@ -99,6 +106,7 @@ export interface FileRoutesByFullPath {
   '/admin/companies/': typeof AuthenticatedAdminCompaniesIndexRoute
   '/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
   '/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
+  '/app/branches/': typeof AuthenticatedAppBranchesIndexRoute
   '/app/company/': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRoutesByTo {
@@ -112,6 +120,7 @@ export interface FileRoutesByTo {
   '/admin/companies': typeof AuthenticatedAdminCompaniesIndexRoute
   '/admin/settings': typeof AuthenticatedAdminSettingsIndexRoute
   '/admin/users': typeof AuthenticatedAdminUsersIndexRoute
+  '/app/branches': typeof AuthenticatedAppBranchesIndexRoute
   '/app/company': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRoutesById {
@@ -127,6 +136,7 @@ export interface FileRoutesById {
   '/_authenticated/admin/companies/': typeof AuthenticatedAdminCompaniesIndexRoute
   '/_authenticated/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
   '/_authenticated/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
+  '/_authenticated/app/branches/': typeof AuthenticatedAppBranchesIndexRoute
   '/_authenticated/app/company/': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRouteTypes {
@@ -142,6 +152,7 @@ export interface FileRouteTypes {
     | '/admin/companies/'
     | '/admin/settings/'
     | '/admin/users/'
+    | '/app/branches/'
     | '/app/company/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -155,6 +166,7 @@ export interface FileRouteTypes {
     | '/admin/companies'
     | '/admin/settings'
     | '/admin/users'
+    | '/app/branches'
     | '/app/company'
   id:
     | '__root__'
@@ -169,6 +181,7 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/companies/'
     | '/_authenticated/admin/settings/'
     | '/_authenticated/admin/users/'
+    | '/_authenticated/app/branches/'
     | '/_authenticated/app/company/'
   fileRoutesById: FileRoutesById
 }
@@ -230,6 +243,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppCompanyIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/branches/': {
+      id: '/_authenticated/app/branches/'
+      path: '/app/branches'
+      fullPath: '/app/branches/'
+      preLoaderRoute: typeof AuthenticatedAppBranchesIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/users/': {
       id: '/_authenticated/admin/users/'
       path: '/admin/users'
@@ -276,6 +296,7 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminCompaniesIndexRoute: typeof AuthenticatedAdminCompaniesIndexRoute
   AuthenticatedAdminSettingsIndexRoute: typeof AuthenticatedAdminSettingsIndexRoute
   AuthenticatedAdminUsersIndexRoute: typeof AuthenticatedAdminUsersIndexRoute
+  AuthenticatedAppBranchesIndexRoute: typeof AuthenticatedAppBranchesIndexRoute
   AuthenticatedAppCompanyIndexRoute: typeof AuthenticatedAppCompanyIndexRoute
 }
 
@@ -288,6 +309,7 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminCompaniesIndexRoute: AuthenticatedAdminCompaniesIndexRoute,
   AuthenticatedAdminSettingsIndexRoute: AuthenticatedAdminSettingsIndexRoute,
   AuthenticatedAdminUsersIndexRoute: AuthenticatedAdminUsersIndexRoute,
+  AuthenticatedAppBranchesIndexRoute: AuthenticatedAppBranchesIndexRoute,
   AuthenticatedAppCompanyIndexRoute: AuthenticatedAppCompanyIndexRoute,
 }
 
