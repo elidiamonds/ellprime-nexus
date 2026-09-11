@@ -59,8 +59,8 @@ async function pushSale(sale: QueuedSale) {
     _payment_method: sale.payment_method,
     _amount_paid: sale.amount_paid,
     _discount: sale.discount,
-    _customer_id: sale.customer_id,
-    _note: sale.note,
+    _customer_id: sale.customer_id ?? undefined,
+    _note: sale.note ?? undefined,
     _created_at: sale.created_at,
   });
   if (error) throw error;
