@@ -17,6 +17,8 @@ import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAppCompanyIndexRouteImport } from './routes/_authenticated/app/company/index'
 import { Route as AuthenticatedAppBranchesIndexRouteImport } from './routes/_authenticated/app/branches/index'
+import { Route as AuthenticatedAppAccountingIndexRouteImport } from './routes/_authenticated/app/accounting/index'
+import { Route as AuthenticatedAppAiIndexRouteImport } from './routes/_authenticated/app/ai/index'
 import { Route as AuthenticatedAppCustomersIndexRouteImport } from './routes/_authenticated/app/customers/index'
 import { Route as AuthenticatedAppInventoryIndexRouteImport } from './routes/_authenticated/app/inventory/index'
 import { Route as AuthenticatedAppPosIndexRouteImport } from './routes/_authenticated/app/pos/index'
@@ -100,6 +102,16 @@ const AuthenticatedAppStaffIndexRoute = AuthenticatedAppStaffIndexRouteImport.up
   path: '/app/staff/',
   getParentRoute: () => AuthenticatedRouteRoute,
 } as any)
+const AuthenticatedAppAccountingIndexRoute = AuthenticatedAppAccountingIndexRouteImport.update({
+  id: '/app/accounting/',
+  path: '/app/accounting/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppAiIndexRoute = AuthenticatedAppAiIndexRouteImport.update({
+  id: '/app/ai/',
+  path: '/app/ai/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminUsersIndexRoute =
   AuthenticatedAdminUsersIndexRouteImport.update({
     id: '/admin/users/',
@@ -149,6 +161,8 @@ export interface FileRoutesByFullPath {
   '/app/products/': typeof AuthenticatedAppProductsIndexRoute
   '/app/reports/': typeof AuthenticatedAppReportsIndexRoute
   '/app/staff/': typeof AuthenticatedAppStaffIndexRoute
+  '/app/accounting/': typeof AuthenticatedAppAccountingIndexRoute
+  '/app/ai/': typeof AuthenticatedAppAiIndexRoute
   '/app/company/': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRoutesByTo {
@@ -169,6 +183,8 @@ export interface FileRoutesByTo {
   '/app/products': typeof AuthenticatedAppProductsIndexRoute
   '/app/reports': typeof AuthenticatedAppReportsIndexRoute
   '/app/staff': typeof AuthenticatedAppStaffIndexRoute
+  '/app/accounting': typeof AuthenticatedAppAccountingIndexRoute
+  '/app/ai': typeof AuthenticatedAppAiIndexRoute
   '/app/company': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRoutesById {
@@ -191,6 +207,8 @@ export interface FileRoutesById {
   '/_authenticated/app/products/': typeof AuthenticatedAppProductsIndexRoute
   '/_authenticated/app/reports/': typeof AuthenticatedAppReportsIndexRoute
   '/_authenticated/app/staff/': typeof AuthenticatedAppStaffIndexRoute
+  '/_authenticated/app/accounting/': typeof AuthenticatedAppAccountingIndexRoute
+  '/_authenticated/app/ai/': typeof AuthenticatedAppAiIndexRoute
   '/_authenticated/app/company/': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRouteTypes {
@@ -213,6 +231,8 @@ export interface FileRouteTypes {
     | '/app/products/'
     | '/app/reports/'
     | '/app/staff/'
+    | '/app/accounting/'
+    | '/app/ai/'
     | '/app/company/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -233,6 +253,8 @@ export interface FileRouteTypes {
     | '/app/products'
     | '/app/reports'
     | '/app/staff'
+    | '/app/accounting'
+    | '/app/ai'
     | '/app/company'
   id:
     | '__root__'
@@ -254,6 +276,8 @@ export interface FileRouteTypes {
     | '/_authenticated/app/products/'
     | '/_authenticated/app/reports/'
     | '/_authenticated/app/staff/'
+    | '/_authenticated/app/accounting/'
+    | '/_authenticated/app/ai/'
     | '/_authenticated/app/company/'
   fileRoutesById: FileRoutesById
 }
@@ -364,6 +388,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppStaffIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/accounting/': {
+      id: '/_authenticated/app/accounting/'
+      path: '/app/accounting'
+      fullPath: '/app/accounting/'
+      preLoaderRoute: typeof AuthenticatedAppAccountingIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app/ai/': {
+      id: '/_authenticated/app/ai/'
+      path: '/app/ai'
+      fullPath: '/app/ai/'
+      preLoaderRoute: typeof AuthenticatedAppAiIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/users/': {
       id: '/_authenticated/admin/users/'
       path: '/admin/users'
@@ -416,6 +454,8 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAppProductsIndexRoute: typeof AuthenticatedAppProductsIndexRoute
   AuthenticatedAppReportsIndexRoute: typeof AuthenticatedAppReportsIndexRoute
   AuthenticatedAppStaffIndexRoute: typeof AuthenticatedAppStaffIndexRoute
+  AuthenticatedAppAccountingIndexRoute: typeof AuthenticatedAppAccountingIndexRoute
+  AuthenticatedAppAiIndexRoute: typeof AuthenticatedAppAiIndexRoute
   AuthenticatedAppBranchesIndexRoute: typeof AuthenticatedAppBranchesIndexRoute
   AuthenticatedAppCompanyIndexRoute: typeof AuthenticatedAppCompanyIndexRoute
 }
@@ -435,6 +475,8 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAppProductsIndexRoute: AuthenticatedAppProductsIndexRoute,
   AuthenticatedAppReportsIndexRoute: AuthenticatedAppReportsIndexRoute,
   AuthenticatedAppStaffIndexRoute: AuthenticatedAppStaffIndexRoute,
+  AuthenticatedAppAccountingIndexRoute: AuthenticatedAppAccountingIndexRoute,
+  AuthenticatedAppAiIndexRoute: AuthenticatedAppAiIndexRoute,
   AuthenticatedAppBranchesIndexRoute: AuthenticatedAppBranchesIndexRoute,
   AuthenticatedAppCompanyIndexRoute: AuthenticatedAppCompanyIndexRoute,
 }

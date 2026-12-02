@@ -16,6 +16,8 @@ import {
   Warehouse,
   UserPlus,
   BarChart3,
+  Calculator,
+  Sparkles,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -135,5 +137,7 @@ export const companyNav: NavItem[] = [
   { to: "/app/staff", label: "Staff", icon: <UserPlus className="h-4 w-4" /> },
   { to: "/app/branches", label: "Branches", icon: <Building2 className="h-4 w-4" /> },
   { to: "/app/reports", label: "Reports", icon: <BarChart3 className="h-4 w-4" /> },
+  { to: "/app/accounting", label: "Accounting", icon: <Calculator className="h-4 w-4" /> },
+  { to: "/app/ai", label: "Operations AI", icon: <Sparkles className="h-4 w-4" /> },
   { to: "/app/company", label: "Company Profile", icon: <Settings className="h-4 w-4" /> },
 ];
