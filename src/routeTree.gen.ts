@@ -17,6 +17,12 @@ import { Route as AuthenticatedAppIndexRouteImport } from './routes/_authenticat
 import { Route as AuthenticatedAdminIndexRouteImport } from './routes/_authenticated/admin/index'
 import { Route as AuthenticatedAppCompanyIndexRouteImport } from './routes/_authenticated/app/company/index'
 import { Route as AuthenticatedAppBranchesIndexRouteImport } from './routes/_authenticated/app/branches/index'
+import { Route as AuthenticatedAppCustomersIndexRouteImport } from './routes/_authenticated/app/customers/index'
+import { Route as AuthenticatedAppInventoryIndexRouteImport } from './routes/_authenticated/app/inventory/index'
+import { Route as AuthenticatedAppPosIndexRouteImport } from './routes/_authenticated/app/pos/index'
+import { Route as AuthenticatedAppProductsIndexRouteImport } from './routes/_authenticated/app/products/index'
+import { Route as AuthenticatedAppReportsIndexRouteImport } from './routes/_authenticated/app/reports/index'
+import { Route as AuthenticatedAppStaffIndexRouteImport } from './routes/_authenticated/app/staff/index'
 import { Route as AuthenticatedAdminUsersIndexRouteImport } from './routes/_authenticated/admin/users/index'
 import { Route as AuthenticatedAdminSettingsIndexRouteImport } from './routes/_authenticated/admin/settings/index'
 import { Route as AuthenticatedAdminCompaniesIndexRouteImport } from './routes/_authenticated/admin/companies/index'
@@ -64,6 +70,36 @@ const AuthenticatedAppBranchesIndexRoute =
     path: '/app/branches/',
     getParentRoute: () => AuthenticatedRouteRoute,
   } as any)
+const AuthenticatedAppCustomersIndexRoute = AuthenticatedAppCustomersIndexRouteImport.update({
+  id: '/app/customers/',
+  path: '/app/customers/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppInventoryIndexRoute = AuthenticatedAppInventoryIndexRouteImport.update({
+  id: '/app/inventory/',
+  path: '/app/inventory/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppPosIndexRoute = AuthenticatedAppPosIndexRouteImport.update({
+  id: '/app/pos/',
+  path: '/app/pos/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppProductsIndexRoute = AuthenticatedAppProductsIndexRouteImport.update({
+  id: '/app/products/',
+  path: '/app/products/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppReportsIndexRoute = AuthenticatedAppReportsIndexRouteImport.update({
+  id: '/app/reports/',
+  path: '/app/reports/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedAppStaffIndexRoute = AuthenticatedAppStaffIndexRouteImport.update({
+  id: '/app/staff/',
+  path: '/app/staff/',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
 const AuthenticatedAdminUsersIndexRoute =
   AuthenticatedAdminUsersIndexRouteImport.update({
     id: '/admin/users/',
@@ -107,6 +143,12 @@ export interface FileRoutesByFullPath {
   '/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
   '/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
   '/app/branches/': typeof AuthenticatedAppBranchesIndexRoute
+  '/app/customers/': typeof AuthenticatedAppCustomersIndexRoute
+  '/app/inventory/': typeof AuthenticatedAppInventoryIndexRoute
+  '/app/pos/': typeof AuthenticatedAppPosIndexRoute
+  '/app/products/': typeof AuthenticatedAppProductsIndexRoute
+  '/app/reports/': typeof AuthenticatedAppReportsIndexRoute
+  '/app/staff/': typeof AuthenticatedAppStaffIndexRoute
   '/app/company/': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRoutesByTo {
@@ -121,6 +163,12 @@ export interface FileRoutesByTo {
   '/admin/settings': typeof AuthenticatedAdminSettingsIndexRoute
   '/admin/users': typeof AuthenticatedAdminUsersIndexRoute
   '/app/branches': typeof AuthenticatedAppBranchesIndexRoute
+  '/app/customers': typeof AuthenticatedAppCustomersIndexRoute
+  '/app/inventory': typeof AuthenticatedAppInventoryIndexRoute
+  '/app/pos': typeof AuthenticatedAppPosIndexRoute
+  '/app/products': typeof AuthenticatedAppProductsIndexRoute
+  '/app/reports': typeof AuthenticatedAppReportsIndexRoute
+  '/app/staff': typeof AuthenticatedAppStaffIndexRoute
   '/app/company': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRoutesById {
@@ -137,6 +185,12 @@ export interface FileRoutesById {
   '/_authenticated/admin/settings/': typeof AuthenticatedAdminSettingsIndexRoute
   '/_authenticated/admin/users/': typeof AuthenticatedAdminUsersIndexRoute
   '/_authenticated/app/branches/': typeof AuthenticatedAppBranchesIndexRoute
+  '/_authenticated/app/customers/': typeof AuthenticatedAppCustomersIndexRoute
+  '/_authenticated/app/inventory/': typeof AuthenticatedAppInventoryIndexRoute
+  '/_authenticated/app/pos/': typeof AuthenticatedAppPosIndexRoute
+  '/_authenticated/app/products/': typeof AuthenticatedAppProductsIndexRoute
+  '/_authenticated/app/reports/': typeof AuthenticatedAppReportsIndexRoute
+  '/_authenticated/app/staff/': typeof AuthenticatedAppStaffIndexRoute
   '/_authenticated/app/company/': typeof AuthenticatedAppCompanyIndexRoute
 }
 export interface FileRouteTypes {
@@ -153,6 +207,12 @@ export interface FileRouteTypes {
     | '/admin/settings/'
     | '/admin/users/'
     | '/app/branches/'
+    | '/app/customers/'
+    | '/app/inventory/'
+    | '/app/pos/'
+    | '/app/products/'
+    | '/app/reports/'
+    | '/app/staff/'
     | '/app/company/'
   fileRoutesByTo: FileRoutesByTo
   to:
@@ -167,6 +227,12 @@ export interface FileRouteTypes {
     | '/admin/settings'
     | '/admin/users'
     | '/app/branches'
+    | '/app/customers'
+    | '/app/inventory'
+    | '/app/pos'
+    | '/app/products'
+    | '/app/reports'
+    | '/app/staff'
     | '/app/company'
   id:
     | '__root__'
@@ -182,6 +248,12 @@ export interface FileRouteTypes {
     | '/_authenticated/admin/settings/'
     | '/_authenticated/admin/users/'
     | '/_authenticated/app/branches/'
+    | '/_authenticated/app/customers/'
+    | '/_authenticated/app/inventory/'
+    | '/_authenticated/app/pos/'
+    | '/_authenticated/app/products/'
+    | '/_authenticated/app/reports/'
+    | '/_authenticated/app/staff/'
     | '/_authenticated/app/company/'
   fileRoutesById: FileRoutesById
 }
@@ -250,6 +322,48 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAppBranchesIndexRouteImport
       parentRoute: typeof AuthenticatedRouteRoute
     }
+    '/_authenticated/app/customers/': {
+      id: '/_authenticated/app/customers/'
+      path: '/app/customers'
+      fullPath: '/app/customers/'
+      preLoaderRoute: typeof AuthenticatedAppCustomersIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app/inventory/': {
+      id: '/_authenticated/app/inventory/'
+      path: '/app/inventory'
+      fullPath: '/app/inventory/'
+      preLoaderRoute: typeof AuthenticatedAppInventoryIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app/pos/': {
+      id: '/_authenticated/app/pos/'
+      path: '/app/pos'
+      fullPath: '/app/pos/'
+      preLoaderRoute: typeof AuthenticatedAppPosIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app/products/': {
+      id: '/_authenticated/app/products/'
+      path: '/app/products'
+      fullPath: '/app/products/'
+      preLoaderRoute: typeof AuthenticatedAppProductsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app/reports/': {
+      id: '/_authenticated/app/reports/'
+      path: '/app/reports'
+      fullPath: '/app/reports/'
+      preLoaderRoute: typeof AuthenticatedAppReportsIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/app/staff/': {
+      id: '/_authenticated/app/staff/'
+      path: '/app/staff'
+      fullPath: '/app/staff/'
+      preLoaderRoute: typeof AuthenticatedAppStaffIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
     '/_authenticated/admin/users/': {
       id: '/_authenticated/admin/users/'
       path: '/admin/users'
@@ -296,6 +410,12 @@ interface AuthenticatedRouteRouteChildren {
   AuthenticatedAdminCompaniesIndexRoute: typeof AuthenticatedAdminCompaniesIndexRoute
   AuthenticatedAdminSettingsIndexRoute: typeof AuthenticatedAdminSettingsIndexRoute
   AuthenticatedAdminUsersIndexRoute: typeof AuthenticatedAdminUsersIndexRoute
+  AuthenticatedAppCustomersIndexRoute: typeof AuthenticatedAppCustomersIndexRoute
+  AuthenticatedAppInventoryIndexRoute: typeof AuthenticatedAppInventoryIndexRoute
+  AuthenticatedAppPosIndexRoute: typeof AuthenticatedAppPosIndexRoute
+  AuthenticatedAppProductsIndexRoute: typeof AuthenticatedAppProductsIndexRoute
+  AuthenticatedAppReportsIndexRoute: typeof AuthenticatedAppReportsIndexRoute
+  AuthenticatedAppStaffIndexRoute: typeof AuthenticatedAppStaffIndexRoute
   AuthenticatedAppBranchesIndexRoute: typeof AuthenticatedAppBranchesIndexRoute
   AuthenticatedAppCompanyIndexRoute: typeof AuthenticatedAppCompanyIndexRoute
 }
@@ -309,6 +429,12 @@ const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
   AuthenticatedAdminCompaniesIndexRoute: AuthenticatedAdminCompaniesIndexRoute,
   AuthenticatedAdminSettingsIndexRoute: AuthenticatedAdminSettingsIndexRoute,
   AuthenticatedAdminUsersIndexRoute: AuthenticatedAdminUsersIndexRoute,
+  AuthenticatedAppCustomersIndexRoute: AuthenticatedAppCustomersIndexRoute,
+  AuthenticatedAppInventoryIndexRoute: AuthenticatedAppInventoryIndexRoute,
+  AuthenticatedAppPosIndexRoute: AuthenticatedAppPosIndexRoute,
+  AuthenticatedAppProductsIndexRoute: AuthenticatedAppProductsIndexRoute,
+  AuthenticatedAppReportsIndexRoute: AuthenticatedAppReportsIndexRoute,
+  AuthenticatedAppStaffIndexRoute: AuthenticatedAppStaffIndexRoute,
   AuthenticatedAppBranchesIndexRoute: AuthenticatedAppBranchesIndexRoute,
   AuthenticatedAppCompanyIndexRoute: AuthenticatedAppCompanyIndexRoute,
 }

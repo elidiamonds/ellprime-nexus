@@ -11,6 +11,11 @@ import {
   LogOut,
   Menu,
   X,
+  Store,
+  Boxes,
+  Warehouse,
+  UserPlus,
+  BarChart3,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { Button } from "@/components/ui/button";
@@ -52,7 +57,10 @@ export function AdminShell({ items, children }: { items: NavItem[]; children?: R
         </div>
         <nav className="flex flex-col gap-1 p-3">
           {items.map((it) => {
-            const active = pathname === it.to || pathname.startsWith(it.to + "/");
+            const active =
+              it.to === "/app" || it.to === "/admin"
+                ? pathname === it.to || pathname === it.to + "/"
+                : pathname === it.to || pathname.startsWith(it.to + "/");
             return (
               <Link
                 key={it.to}
@@ -120,5 +128,12 @@ export const superAdminNav: NavItem[] = [
 
 export const companyNav: NavItem[] = [
   { to: "/app", label: "Dashboard", icon: <LayoutDashboard className="h-4 w-4" /> },
-  { to: "/app/company", label: "Company Profile", icon: <Building2 className="h-4 w-4" /> },
+  { to: "/app/pos", label: "Point of Sale", icon: <Store className="h-4 w-4" /> },
+  { to: "/app/products", label: "Products", icon: <Boxes className="h-4 w-4" /> },
+  { to: "/app/inventory", label: "Inventory", icon: <Warehouse className="h-4 w-4" /> },
+  { to: "/app/customers", label: "Customers", icon: <Users className="h-4 w-4" /> },
+  { to: "/app/staff", label: "Staff", icon: <UserPlus className="h-4 w-4" /> },
+  { to: "/app/branches", label: "Branches", icon: <Building2 className="h-4 w-4" /> },
+  { to: "/app/reports", label: "Reports", icon: <BarChart3 className="h-4 w-4" /> },
+  { to: "/app/company", label: "Company Profile", icon: <Settings className="h-4 w-4" /> },
 ];
